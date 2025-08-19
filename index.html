@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global TradeX - Home</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Client Login Link -->
+  <!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h2>Client Login</h2>
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Enter your password">
+    <button onclick="login()">Login</button>
+    <div id="loginMessage"></div>
+  </div>
+</div>
+<div id="mainContent" style="display: none;">
+<header>
+  <h1>Global TradeX Trading</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <img src = "images/finance-financial-investment-stock-graph-growth-banking-invest-currency-investor-drawing-line_1117975-2319.jpg" alt="Trading Hero" class="hero-img">
+  <div class="hero-text">
+    <h1>Maximize Your Profits with Expert Trading</h1>
+    <p>Secure and reliable trading solutions in Crypto, Forex, and more.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="feature-card">
+    <img src= "images/1_Y-J4ovNh00FOyP-QCf0fKg.png" alt="Crypto Trading">
+    <h3>Crypto Trading</h3>
+    <p>Access the latest cryptocurrency markets confidently and securely.</p>
+  </div>
+  <div class="feature-card">
+    <img src= "images/female-day-traders-930x620.png" alt="Forex Trading" height="300">
+    <h3>Forex Trading</h3>
+    <p>Trade major currencies with expert strategies and reliable support.</p>
+  </div>
+  <div class="feature-card">
+    <img src= "images/photo.png" alt="General Trading" height="300">
+    <h3>General Trading</h3>
+    <p>Diversify your portfolio across stocks, commodities, and more.</p>
+  </div>
+</section>
+</div>
+<footer>
+  <p>&copy; 2025 Global TradeX Trading. All rights reserved.</p>
+</footer>
+</div>
+ <script>
+    const modal = document.getElementById("loginModal");
+    const mainContent = document.getElementById("mainContent");
+
+// Show modal immediately when page loads
+window.onload = function() {
+  modal.style.display = "block";
+}
+
+// Close button
+const closeBtn = document.querySelector(".close");
+closeBtn.onclick = function() {
+  modal.style.display = "none";
+}
+
+// Close modal if clicked outside
+//window.onclick = function(event) {
+  //if (event.target == modal) {
+    //modal.style.display = "none";
+  //}
+//}
+
+// Login function
+function login() {
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("password").value;
+  const messageDiv = document.getElementById("loginMessage");
+
+  if(email && pass){
+    messageDiv.textContent = "Login successful. Welcome to your trading dashboard.";
+    messageDiv.style.backgroundColor = "#4CAF50";
+    messageDiv.style.color = "white";
+    messageDiv.style.display = "block";
+
+    // Hide login form after success
+    setTimeout(() => { modal.style.display = "none"; 
+      mainContent.style.display="block"
+    }, 2000);
+  } else {
+    messageDiv.textContent = "Login failed. Please enter both your email and password.";
+    messageDiv.style.backgroundColor = "#f44336";
+    messageDiv.style.color = "white";
+    messageDiv.style.display = "block";
+  }
+}
+  </script>
+</body>
+</html>
